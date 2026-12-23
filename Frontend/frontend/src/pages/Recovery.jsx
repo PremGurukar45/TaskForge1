@@ -1,0 +1,8 @@
+import { Badge, Card, Empty, Detail } from '../components/ui';
+import { fmt, val } from '../components/format';
+
+export default function Recovery({ data }) {
+  return <>
+<div className="grid two"><Card title="Checkpoint state"><div className="detailgrid"><Detail label="Run ID" value={val(data.recovery.runId)}/><Detail label="Latest saved checkpoint" value={fmt(data.recovery.checkpoint)}/><Detail label="Completed tasks" value={val(data.recovery.completed)}/><Detail label="Pending tasks" value={val(data.recovery.pending)}/><Detail label="Interrupted task" value={val(data.recovery.interruptedTask)}/><Detail label="Recovery status" value={<Badge value={val(data.recovery.status)}/>}/><Detail label="Recovered at" value={fmt(data.recovery.timestamp)}/></div><div className="controls"><button className="button" disabled={!data.capabilities.start} title="Requires backend support">Start</button><button className="button secondary" disabled={!data.capabilities.stop}>Stop</button><button className="button secondary" disabled={!data.capabilities.resume}>Resume</button></div><small className="muted">Run controls remain disabled until backend actions are contracted and implemented.</small></Card><Card title="Pull-the-plug evidence"><p className="muted">Recorded interruption and recovery events. This is a read-only evidence view, not an interruption simulator.</p>{data.recovery.events.length?data.recovery.events.map((e,i)=><div className="feed" key={i}><span className={`dot ${/disconnect|interrupt/i.test(e)?'error':'info'}`}/><div>{e}</div></div>):<Empty text="No interruption or recovery events recorded."/>}</Card></div>
+  </>;
+}
