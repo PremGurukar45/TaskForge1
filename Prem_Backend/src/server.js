@@ -23,3 +23,4 @@ try {
   console.error("Failed to initialize TaskForge:", error);
   process.exit(1);
 }
+// SonarQube Cloud analysis refresh
